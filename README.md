@@ -4,21 +4,21 @@ Projeto acadêmico da PUC Goiás (2026/2) para o cenário da **RH Soluções**: 
 
 ## Minha parte neste projeto — André Alancardete
 
-> Cópia, na minha conta, do projeto em equipe [LucasRikelmi/benigno-gestao-competencias](https://github.com/LucasRikelmi/benigno-gestao-competencias). O sistema é da equipe inteira (ver [Equipe e autoria](#equipe-e-autoria)); esta seção descreve o que eu fiz.
+**Banco de dados PostgreSQL de um sistema de gestão de pessoas, da modelagem aos testes.** Projeto acadêmico em equipe (PUC Goiás, 2026/2): fui responsável pelo banco, revisei o back-end e contribuí no documento de arquitetura.
 
-**Fui responsável pelo banco de dados** (PostgreSQL), revisei o back-end e contribuí no documento de arquitetura.
+**Tecnologias:** PostgreSQL 17 · SQL · PL/pgSQL · PowerShell · Git e GitHub (pull requests)
 
-| Ponto forte | O que entreguei | Onde ver |
-|---|---|---|
-| Modelagem e integridade | DDL do recorte com credencial 1:1, regras de integridade, índices e gatilhos para as regras semânticas | [db/001](db/001_ddl_recorte.sql), [db/003](db/003_regras_semanticas.sql) |
-| Dados de demonstração | Seed com 50 usuários, 10 departamentos e 52 semanas ISO | [db/002](db/002_seed_demo.sql) |
-| Privacidade e retenção | Rotinas de retenção com papel de manutenção e agendador | [db/004](db/004_retencao.sql), [retenção](docs/banco/1.7-retencao.md) |
-| Desempenho e consistência | Agregados semanais com invalidação por evento; views derivadas e auditoria | [db/005](db/005_agregados_invalidacao.sql), [db/006](db/006_derivados_auditoria.sql) |
-| Testes e reprodutibilidade | Testes em SQL e executor que aplica os scripts na ordem e para na primeira falha | [db/testes](db/testes/), [executar_tudo.ps1](db/executar_tudo.ps1) |
-| Documentação | Conferências do modelo e do dicionário contra o DDL, esquema físico, diagrama de classes e configuração do PostgreSQL | [docs/banco](docs/banco/) |
-| Arquitetura (APS) | Itens 2.1 (requisitos e escopo), 2.2 (decisões), 2.3 (contexto), 2.7 (desenho detalhado) e 2.8 (segurança e erros) | [aps/](aps/) |
+### Competências demonstradas
 
-Os links de demonstração, quadros, issues e PRs abaixo apontam para o repositório original.
+- **Modelagem relacional:** DDL com chaves estrangeiras, restrições `CHECK` e `EXCLUDE` (períodos sem sobreposição) e índices para consultas de agregado e retenção. [001_ddl_recorte.sql](db/001_ddl_recorte.sql)
+- **Regras de negócio no banco:** funções e gatilhos em PL/pgSQL para as regras que o esquema sozinho não garante. [003_regras_semanticas.sql](db/003_regras_semanticas.sql)
+- **Segurança e privacidade:** papéis separados para aplicação e manutenção, escuta apenas local, credencial separada do cadastro e rotinas de retenção de dados. [configuração](docs/banco/1.9-postgresql.md) · [retenção](docs/banco/1.7-retencao.md)
+- **Dados derivados:** agregados semanais invalidados por evento, views e auditoria. [005](db/005_agregados_invalidacao.sql) · [006](db/006_derivados_auditoria.sql)
+- **Qualidade e reprodutibilidade:** testes em SQL, seed com 50 usuários, 10 departamentos e 52 semanas ISO, e script que aplica tudo em ordem e para na primeira falha. [testes](db/testes/) · [executar_tudo.ps1](db/executar_tudo.ps1)
+- **Documentação técnica:** conferência do modelo ER e do dicionário de dados contra o DDL, esquema físico gerado do catálogo e diagrama de classes. [docs/banco](docs/banco/)
+- **Arquitetura de software:** requisitos e escopo, decisões arquiteturais, visão de contexto, desenho detalhado e segurança e tratamento de erros (itens 2.1, 2.2, 2.3, 2.7 e 2.8). [aps/](aps/)
+
+> Este repositório é uma cópia do projeto em equipe [LucasRikelmi/benigno-gestao-competencias](https://github.com/LucasRikelmi/benigno-gestao-competencias). O sistema é da equipe inteira (ver [Equipe e autoria](#equipe-e-autoria)). Os links de demonstração, quadros, issues e PRs abaixo apontam para o original.
 
 ---
 

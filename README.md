@@ -2,6 +2,26 @@
 
 Projeto acadêmico da PUC Goiás (2026/2) para o cenário da **RH Soluções**: metas, competências, desempenho e satisfação de colaboradores. Sistema análogo de referência: Culture Amp.
 
+## Minha parte neste projeto — André Alancardete
+
+> Cópia, na minha conta, do projeto em equipe [LucasRikelmi/benigno-gestao-competencias](https://github.com/LucasRikelmi/benigno-gestao-competencias). O sistema é da equipe inteira (ver [Equipe e autoria](#equipe-e-autoria)); esta seção descreve o que eu fiz.
+
+**Fui responsável pelo banco de dados** (PostgreSQL), revisei o back-end e contribuí no documento de arquitetura.
+
+| Ponto forte | O que entreguei | Onde ver |
+|---|---|---|
+| Modelagem e integridade | DDL do recorte com credencial 1:1, regras de integridade, índices e gatilhos para as regras semânticas | [db/001](db/001_ddl_recorte.sql), [db/003](db/003_regras_semanticas.sql) |
+| Dados de demonstração | Seed com 50 usuários, 10 departamentos e 52 semanas ISO | [db/002](db/002_seed_demo.sql) |
+| Privacidade e retenção | Rotinas de retenção com papel de manutenção e agendador | [db/004](db/004_retencao.sql), [retenção](docs/banco/1.7-retencao.md) |
+| Desempenho e consistência | Agregados semanais com invalidação por evento; views derivadas e auditoria | [db/005](db/005_agregados_invalidacao.sql), [db/006](db/006_derivados_auditoria.sql) |
+| Testes e reprodutibilidade | Testes em SQL e executor que aplica os scripts na ordem e para na primeira falha | [db/testes](db/testes/), [executar_tudo.ps1](db/executar_tudo.ps1) |
+| Documentação | Conferências do modelo e do dicionário contra o DDL, esquema físico, diagrama de classes e configuração do PostgreSQL | [docs/banco](docs/banco/) |
+| Arquitetura (APS) | Itens 2.1 (requisitos e escopo), 2.2 (decisões), 2.3 (contexto), 2.7 (desenho detalhado) e 2.8 (segurança e erros) | [aps/](aps/) |
+
+Os links de demonstração, quadros, issues e PRs abaixo apontam para o repositório original.
+
+---
+
 **Demonstração:** https://lucasrikelmi.github.io/benigno-gestao-competencias/
 
 **Documento de arquitetura (Parte III, PDF):** [aps/documento/Benigno_Solucoes_Parte_III_Arquitetura_v10.pdf](aps/documento/Benigno_Solucoes_Parte_III_Arquitetura_v10.pdf)

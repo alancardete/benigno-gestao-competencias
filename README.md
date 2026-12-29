@@ -11,6 +11,7 @@ Projeto acadêmico da PUC Goiás (2026/2) para o cenário da **RH Soluções**: 
 ### Competências demonstradas
 
 - **Modelagem relacional:** DDL com chaves estrangeiras, restrições `CHECK` e `EXCLUDE` (períodos sem sobreposição) e índices para consultas de agregado e retenção. [001_ddl_recorte.sql](db/001_ddl_recorte.sql)
+- **Consolidação das regras de negócio:** auxiliei na consolidação das regras de negócio do projeto.
 - **Regras de negócio no banco:** funções e gatilhos em PL/pgSQL para as regras que o esquema sozinho não garante. [003_regras_semanticas.sql](db/003_regras_semanticas.sql)
 - **Segurança e privacidade:** papéis separados para aplicação e manutenção, escuta apenas local, credencial separada do cadastro e rotinas de retenção de dados. [configuração](docs/banco/1.9-postgresql.md) · [retenção](docs/banco/1.7-retencao.md)
 - **Dados derivados:** agregados semanais invalidados por evento, views e auditoria. [005](db/005_agregados_invalidacao.sql) · [006](db/006_derivados_auditoria.sql)
